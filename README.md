@@ -2,7 +2,7 @@
 
 Scripts that rebuild the files of the LoRa RSSI 3D indoor positioning fingerprint dataset from its raw session logs and verify the result. It also contains the scripts of the baseline evaluation reported in the dataset paper (`evaluation/`).
 
-The dataset itself is published separately on Zenodo: https://doi.org/10.5281/zenodo.22932995. This repository contains code only; no data are included.
+The dataset itself is published separately on Zenodo: https://doi.org/10.5281/zenodo.22932994 (this DOI always resolves to the latest version of the record). This repository contains code only; no data are included.
 
 ## Repository layout
 
@@ -40,8 +40,8 @@ pip install -r src/requirements.txt
 
 ## Getting the data
 
-1. Download the zip archive from the Zenodo record of the dataset (https://doi.org/10.5281/zenodo.22932995) and extract it. Its top-level folder is `LoRaRSSIFingerprint/`.
-2. Copy the ten CSV files in `LoRaRSSIFingerprint/raw_logs/` directly into `raw_logs/` of this repository:
+1. Download the zip archive from the Zenodo record of the dataset (https://doi.org/10.5281/zenodo.22932994) and extract it. Its top-level folder is `LoRaRSSIFingerprint/`.
+2. Copy the ten CSV files in `LoRaRSSIFingerprint/raw/raw_logs/` directly into `raw_logs/` of this repository:
 
 ```
 20260515-2.csv  20260518-1.csv  20260518-2.csv  20260520-1.csv  20260522-2.csv
@@ -140,4 +140,4 @@ The code is released under the MIT License, Copyright (c) 2026 Shuya Ishikawa; s
 If you use the dataset, please cite:
 
 Dataset paper: [TBD]
-Dataset: Zenodo, https://doi.org/10.5281/zenodo.22932995
+Dataset: Zenodo, https://doi.org/10.5281/zenodo.22932994
