@@ -28,7 +28,7 @@ RADIO = dict(
     tx_power_dbm=13,
     spreading_factor=7,
     bandwidth_khz=125,
-    payload_bytes=200,
+    payload_bytes=3,  # transmitter number (1 byte) + 16-bit sequence number; the sub-packet length setting was 200 bytes
     tx_interval_s=2,
     lora_hat="DTH-RPLR",
 )
@@ -46,7 +46,7 @@ DATA_DICTIONARY = [
     ("sample_index", "integer", "", "Sequential sample number within a reference point, 1 to 50", ""),
     ("measurement_date", "string", "YYYY-MM-DD", "Date of measurement, taken from the name of the source log file", ""),
     ("session_id", "integer", "", "Measurement session identifier, 1 to 10; one source log file is one session", ""),
-    ("elapsed_s", "integer", "s", "Time of the first packet received for this row, measured from the earliest record of the same session in raw_logs/; relative time only (no RTC, no NTP)", ""),
+    ("elapsed_s", "integer", "s", "Time of the first packet received for this row, measured from the earliest record of the same session in raw/raw_logs/; relative time only (no RTC, no NTP)", ""),
     ("rssi_tx1", "integer", "dBm", "Received power of the transmitter installed on the 3F", "empty cell"),
     ("rssi_tx2", "integer", "dBm", "Received power of the transmitter installed on the 4F", "empty cell"),
     ("rssi_tx3", "integer", "dBm", "Received power of the transmitter installed on the 7F", "empty cell"),
@@ -73,11 +73,11 @@ def main() -> None:
     meta_dir.mkdir(parents=True, exist_ok=True)
 
     tx = build_tx_config()
-    # LF on every OS (the pandas default is os.linesep, i.e. CRLF on Windows)
-    tx.to_csv(meta_dir / "tx_config.csv", index=False, lineterminator="\n")
+    # CRLF on every OS, as in the published files
+    tx.to_csv(meta_dir / "tx_config.csv", index=False, lineterminator="\r\n")
 
     dd = build_data_dictionary()
-    dd.to_csv(meta_dir / "data_dictionary.csv", index=False, lineterminator="\n")
+    dd.to_csv(meta_dir / "data_dictionary.csv", index=False, lineterminator="\r\n")
 
     # the dictionary must describe exactly the columns of the published file
     fingerprints = OUT_DIR / "raw" / "rssi_samples.csv"
